@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>另一面 · 苏航正</title>
+  <meta name="description" content="苏航正的另一面：游戏、竞争感、状态感，以及不止一种答案的个人侧写。">
+  <meta name="theme-color" content="#07101c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="另一面 · 苏航正">
+  <meta property="og:description" content="苏航正的另一面：游戏、竞争感、状态感，以及不止一种答案的个人侧写。">
+  <meta property="og:image" content="img/portrait.jpg">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="另一面 · 苏航正">
+  <meta name="twitter:description" content="苏航正的另一面：游戏、竞争感、状态感，以及不止一种答案的个人侧写。">
+  <meta name="twitter:image" content="img/portrait.jpg">
+  <meta name="apple-mobile-web-app-title" content="另一面">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.svg">
+  <style>
+    :root{
+      --bg:#07101c;
+      --panel:rgba(255,255,255,0.06);
+      --line:rgba(255,255,255,0.10);
+      --text:#eef6ff;
+      --muted:#a8bdd6;
+      --blue:#56c8ff;
+      --cyan:#95f2ff;
+      --grad:linear-gradient(120deg,#2d7fff 0%,#56c8ff 56%,#95f2ff 100%);
+      --shadow:0 18px 50px rgba(0,0,0,0.30);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:"Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 18% 10%,rgba(45,127,255,0.18),transparent 26%),
+        radial-gradient(circle at 82% 16%,rgba(149,242,255,0.14),transparent 24%),
+        radial-gradient(circle at 50% 110%,rgba(86,200,255,0.10),transparent 34%),
+        var(--bg);
+    }
+    .scroll-progress{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:3px;
+      z-index:30;
+      background:rgba(255,255,255,0.04);
+      pointer-events:none;
+    }
+    .scroll-progress span{
+      display:block;
+      width:0;
+      height:100%;
+      background:linear-gradient(120deg,var(--cyan),var(--blue-2));
+      box-shadow:0 0 18px rgba(49,182,255,0.32);
+      transition:width .12s linear;
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .wrap{width:min(1180px,calc(100% - 34px));margin:0 auto}
+    .top{
+      padding:28px 0 8px;
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter:blur(16px);
+      background:linear-gradient(180deg,rgba(7,16,28,0.88),rgba(7,16,28,0.32));
+    }
+    .back{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 16px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.12);
+      background:rgba(255,255,255,0.04);
+      color:var(--cyan);
+      font-size:14px;
+      font-weight:800;
+    }
+    .hero{
+      padding:38px 0 32px;
+      display:grid;
+      grid-template-columns:1.06fr .94fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .hero-card,
+    .hero-side,
+    .module-shell,
+    .stats-shell,
+    .grid-shell,
+    .closing{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:30px;
+      box-shadow:var(--shadow);
+    }
+    .hero-card{
+      padding:34px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset:auto auto -34% 10%;
+      width:320px;
+      height:320px;
+      border-radius:50%;
+      background:radial-gradient(circle,rgba(86,200,255,0.16),transparent 68%);
+      pointer-events:none;
+    }
+    .kicker{
+      display:inline-block;
+      letter-spacing:.34em;
+      text-transform:uppercase;
+      color:var(--cyan);
+      font-size:12px;
+      font-weight:800;
+    }
+    .title{
+      margin-top:12px;
+      font-size:clamp(34px,5.2vw,70px);
+      line-height:1.02;
+      font-weight:900;
+      letter-spacing:-0.05em;
+    }
+    .grad{
+      background:var(--grad);
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .lead{
+      margin-top:18px;
+      color:var(--muted);
+      line-height:1.95;
+      font-size:16px;
+      max-width:760px;
+    }
+    .hero-tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:22px;
+    }
+    .hero-tags span{
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.10);
+      background:rgba(255,255,255,0.04);
+      color:#ebf8ff;
+      font-size:13px;
+      font-weight:700;
+    }
+    .hero-side{
+      padding:22px;
+      display:grid;
+      gap:16px;
+    }
+    .side-card{
+      padding:18px;
+      border-radius:22px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .side-card small{
+      display:block;
+      color:var(--cyan);
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      font-size:11px;
+      font-weight:800;
+    }
+    .side-card strong{
+      display:block;
+      margin-top:10px;
+      font-size:28px;
+      line-height:1.05;
+      font-weight:900;
+    }
+    .side-card p{
+      margin-top:10px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.8;
+    }
+    .block{padding:0 0 24px}
+    .module-shell,
+    .stats-shell,
+    .grid-shell,
+    .closing{
+      padding:28px;
+    }
+    .section-title{
+      margin-top:10px;
+      font-size:34px;
+      line-height:1.08;
+      font-weight:900;
+      letter-spacing:-0.04em;
+    }
+    .section-copy{
+      margin-top:12px;
+      color:var(--muted);
+      line-height:1.9;
+      font-size:15px;
+      max-width:860px;
+    }
+    .module-top{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+    .module-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.12);
+      background:rgba(255,255,255,0.05);
+      color:#edf8ff;
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .module-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:var(--cyan);
+      box-shadow:0 0 12px rgba(149,242,255,0.7);
+    }
+    .module-copy{
+      max-width:700px;
+      color:var(--muted);
+      line-height:1.85;
+      font-size:15px;
+    }
+    .module-grid{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns:1.02fr .98fr;
+      gap:18px;
+    }
+    .module-card{
+      padding:22px;
+      border-radius:24px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .module-card h3{
+      font-size:22px;
+      font-weight:900;
+    }
+    .module-card p{
+      margin-top:10px;
+      color:var(--muted);
+      line-height:1.85;
+      font-size:14px;
+    }
+    .mode-list{
+      margin-top:18px;
+      display:grid;
+      gap:12px;
+    }
+    .mode-item{
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      gap:14px;
+      align-items:center;
+      padding:14px 16px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .mode-icon{
+      width:40px;
+      height:40px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,rgba(45,127,255,0.20),rgba(149,242,255,0.14));
+      border:1px solid rgba(255,255,255,0.10);
+      font-weight:900;
+    }
+    .mode-item strong{
+      display:block;
+      font-size:17px;
+      font-weight:900;
+    }
+    .mode-item span{
+      display:block;
+      margin-top:4px;
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+    .mode-item em{
+      font-style:normal;
+      color:var(--cyan);
+      font-size:12px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      font-weight:800;
+    }
+    .trait-grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+    .trait-card{
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .trait-card strong{
+      display:block;
+      font-size:16px;
+      font-weight:900;
+    }
+    .trait-card p{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.75;
+    }
+    .stats-grid{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:16px;
+    }
+    .stat-card{
+      padding:20px;
+      border-radius:22px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .stat-card .num{
+      font-size:clamp(28px,4vw,40px);
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-0.04em;
+    }
+    .stat-card h3{
+      margin-top:12px;
+      font-size:18px;
+      font-weight:900;
+    }
+    .stat-card p{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.75;
+    }
+    .grid{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+    .card{
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:28px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transition:transform .2s ease,border-color .2s ease;
+    }
+    .card:hover{
+      transform:translateY(-4px);
+      border-color:rgba(255,255,255,0.16);
+    }
+    .card img{
+      width:100%;
+      height:280px;
+      object-fit:cover;
+    }
+    .body{padding:20px}
+    .body h2{
+      font-size:22px;
+      font-weight:900;
+    }
+    .body p{
+      margin-top:12px;
+      color:var(--muted);
+      line-height:1.85;
+      font-size:15px;
+    }
+    .closing p{
+      margin-top:14px;
+      color:var(--muted);
+      line-height:1.95;
+      font-size:15px;
+      max-width:860px;
+    }
+    .closing-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:22px;
+    }
+    .closing-links a{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      padding:0 18px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.10);
+      color:#edf8ff;
+      font-weight:800;
+      font-size:14px;
+    }
+    .foot{
+      padding:0 0 56px;
+      color:rgba(238,246,255,0.48);
+      font-size:13px;
+      letter-spacing:.08em;
+    }
+    .jump-top{
+      position:fixed;
+      right:22px;
+      bottom:24px;
+      z-index:20;
+      width:50px;
+      height:50px;
+      border:none;
+      border-radius:50%;
+      cursor:pointer;
+      color:var(--text);
+      font-size:18px;
+      font-weight:900;
+      background:rgba(255,255,255,0.10);
+      border:1px solid rgba(255,255,255,0.10);
+      box-shadow:0 18px 36px rgba(0,0,0,0.24);
+      backdrop-filter:blur(14px);
+      opacity:0;
+      transform:translateY(18px);
+      pointer-events:none;
+      transition:opacity .22s ease,transform .22s ease,background .22s ease;
+    }
+    .jump-top.show{
+      opacity:1;
+      transform:none;
+      pointer-events:auto;
+    }
+    .jump-top:hover{
+      background:rgba(255,255,255,0.16);
+    }
+    @media (max-width:940px){
+      .hero,
+      .module-grid,
+      .grid{
+        grid-template-columns:1fr;
+      }
+      .stats-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+    }
+    @media (max-width:680px){
+      .stats-grid,
+      .trait-grid{
+        grid-template-columns:1fr;
+      }
+      .module-shell,
+      .stats-shell,
+      .grid-shell,
+      .closing,
+      .hero-card,
+      .hero-side{
+        padding:22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="top">
+    <div class="wrap">
+      <a class="back" href="index.html?skipIntro=1">← 返回主页</a>
+    </div>
+  </div>
+
+  <header class="wrap hero">
+    <section class="hero-card">
+      <div class="kicker">Hidden Mode</div>
+      <h1 class="title">这是我主线之外，也同样认真投入的<span class="grad">另一面模块</span></h1>
+      <p class="lead">我不想把自己只做成一个“只有成绩、荣誉、目标”的人。游戏、竞技、节奏感、状态管理，这些看起来不那么正经的部分，其实也很能说明我是什么样的人：要么不做，要做就尽量打到自己满意的位置。</p>
+      <div class="hero-tags">
+        <span>隐藏副本</span>
+        <span>竞技状态</span>
+        <span>认真上分</span>
+        <span>生活不是单线</span>
+      </div>
+    </section>
+
+    <section class="hero-side">
+      <article class="side-card">
+        <small>Module Status</small>
+        <strong>Another Side Online</strong>
+        <p>这一页不是“放松一下”的边角料，而是我完整人物画像里不可缺的一层。</p>
+      </article>
+      <article class="side-card">
+        <small>Core Signal</small>
+        <strong>认真玩，也认真赢</strong>
+        <p>既然进入一个系统，我就天然会想研究节奏、做判断、慢慢把它打到更高的位置。</p>
+      </article>
+      <article class="side-card">
+        <small>Personality Hint</small>
+        <strong>执行力会外溢</strong>
+        <p>不管是学习、搞钱、运动还是上分，我都很少只是“随便来一下”。</p>
+      </article>
+    </section>
+  </header>
+
+  <main class="wrap">
+    <section class="block">
+      <div class="module-shell">
+        <div class="module-top">
+          <div class="module-badge"><span class="module-dot"></span>Hidden Mode Module Loaded</div>
+          <p class="module-copy">如果首页是主系统，这一页更像“隐藏副本”。它不讲标准答案，讲的是我的节奏感、专注力、胜负欲和对很多事情都想认真推进的那股劲。</p>
+        </div>
+        <div class="module-grid">
+          <article class="module-card">
+            <h3>我为什么会把这一页单独拿出来</h3>
+            <p>因为人不会只有一种样子。认真读书、认真做事，和认真上分、认真玩、认真去感受生活，本来就不是冲突的。对我来说，它们一起组成了我现在的真实状态。</p>
+            <div class="mode-list">
+              <div class="mode-item">
+                <div class="mode-icon">01</div>
+                <div>
+                  <strong>竞技模式</strong>
+                  <span>Game Sense / 判断 / 节奏</span>
+                </div>
+                <em>Active</em>
+              </div>
+              <div class="mode-item">
+                <div class="mode-icon">02</div>
+                <div>
+                  <strong>运动模式</strong>
+                  <span>Run / 健身 / 清醒感</span>
+                </div>
+                <em>Boost</em>
+              </div>
+              <div class="mode-item">
+                <div class="mode-icon">03</div>
+                <div>
+                  <strong>赚钱模式</strong>
+                  <span>校园经济 / 动手跑通</span>
+                </div>
+                <em>Ongoing</em>
+              </div>
+            </div>
+          </article>
+
+          <article class="module-card">
+            <h3>这一面的性格信息</h3>
+            <p>很多人会通过“结果”认识一个人，但我觉得一些兴趣和日常方式，反而更能暴露底层性格。比如我会不会只停留在喜欢，还是会想把喜欢的东西做到有水准。</p>
+            <div class="trait-grid">
+              <div class="trait-card">
+                <strong>胜负欲</strong>
+                <p>不是为了嘴上说厉害，而是真的想把局面打到自己认可。</p>
+              </div>
+              <div class="trait-card">
+                <strong>专注投入</strong>
+                <p>一旦开始做一件事，我通常都会自然进入认真模式。</p>
+              </div>
+              <div class="trait-card">
+                <strong>节奏判断</strong>
+                <p>无论是游戏还是现实推进，我都在意节奏和时机。</p>
+              </div>
+              <div class="trait-card">
+                <strong>持续迭代</strong>
+                <p>我不太喜欢停在“差不多”，更喜欢一点点往上磨。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="stats-shell">
+        <div class="kicker">Performance</div>
+        <h2 class="section-title">把这一面的数据也摆出来</h2>
+        <p class="section-copy">我不想把“兴趣”做成一句轻飘飘的爱好介绍。既然写进网站，那就也拿出点能代表这部分状态的结果。</p>
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="num grad">2107</div>
+            <h3>巅峰赛最高</h3>
+            <p>既然打了，就想往自己满意的高度打。</p>
+          </article>
+          <article class="stat-card">
+            <div class="num grad">100+</div>
+            <h3>排位最高星数</h3>
+            <p>不是偶尔玩一玩，而是真的认真投入过。</p>
+          </article>
+          <article class="stat-card">
+            <div class="num grad">13000+</div>
+            <h3>鲁班战力</h3>
+            <p>主玩发育路，这一张是我很熟的一张牌。</p>
+          </article>
+          <article class="stat-card">
+            <div class="num grad">13000+</div>
+            <h3>守约战力</h3>
+            <p>另一张能代表我竞技状态的名片，也更能说明稳定投入。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="grid-shell">
+        <div class="kicker">Game Records</div>
+        <h2 class="section-title">三张图，刚好讲清楚这一面</h2>
+        <p class="section-copy">不是为了证明我游戏打得多厉害，而是想说明一件事：哪怕是兴趣，我也会自然把它往更认真、更完整的状态做。</p>
+        <div class="grid">
+          <section class="card">
+            <img src="img/game-peak.jpg" alt="巅峰赛截图">
+            <div class="body">
+              <h2>巅峰赛 2107</h2>
+              <p>我很喜欢这种有强反馈的东西。你投入多少、判断对不对、节奏有没有抓住，最后都会很直接地反映在结果上。</p>
+            </div>
+          </section>
+          <section class="card">
+            <img src="img/game-luban.jpg" alt="鲁班战力截图">
+            <div class="body">
+              <h2>鲁班 13000+ 战力</h2>
+              <p>主玩发育路，鲁班这张我确实练得很多。它不是“随便打上去”的那种结果，而是花了心思磨出来的。</p>
+            </div>
+          </section>
+          <section class="card">
+            <img src="img/game-shouyue.jpg" alt="守约战力截图">
+            <div class="body">
+              <h2>守约 13000+ 战力</h2>
+              <p>和鲁班一起放出来，刚好说明“我平时也打游戏”不是一句标签，而是一部分真实的长期投入。</p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="kicker">Another Note</div>
+      <h2 class="section-title">人不会只有一种标准答案</h2>
+      <p>我挺喜欢这种完整一点的人物状态。能认真读书，也能认真上分；能往前冲，也会在自己的兴趣里找到节奏和成就感。对我来说，这一页不是补充说明，而是“我本来就还有这一面”。</p>
+      <div class="closing-links">
+        <a href="index.html?skipIntro=1">返回主页</a>
+        <a href="achievements.html">看荣誉档案</a>
+        <a href="wenzhou.html">看温州记忆</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap foot">© 苏航正 · 另一面模块 · Hidden Mode / Competitive Side</div>
+  <button class="jump-top" id="jumpTop" type="button" aria-label="回到顶部">↑</button>
+  <script>
+    (function(){
+      var bar = document.getElementById("scrollProgress");
+      var jumpTop = document.getElementById("jumpTop");
+      function update(){
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        if (bar) bar.style.width = (ratio * 100).toFixed(2) + "%";
+        if (jumpTop) jumpTop.classList.toggle("show", window.scrollY > 420);
+      }
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+      if (jumpTop) {
+        jumpTop.addEventListener("click", function(){
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

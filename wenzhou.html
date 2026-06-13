@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>温州记忆 · 苏航正</title>
+  <meta name="description" content="苏航正的温州记忆页：山海风景、家乡美食、城市短片和带互动感的家乡盲盒。">
+  <meta name="theme-color" content="#07111a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="温州记忆 · 苏航正">
+  <meta property="og:description" content="苏航正的温州记忆页：山海风景、家乡美食、城市短片和带互动感的家乡盲盒。">
+  <meta property="og:image" content="img/wenzhou-jiangxinyu-1.jpg">
+  <meta property="og:locale" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="温州记忆 · 苏航正">
+  <meta name="twitter:description" content="苏航正的温州记忆页：山海风景、家乡美食、城市短片和带互动感的家乡盲盒。">
+  <meta name="twitter:image" content="img/wenzhou-jiangxinyu-1.jpg">
+  <meta name="apple-mobile-web-app-title" content="温州记忆">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" href="favicon.svg">
+  <style>
+    :root{
+      --bg:#07111a;
+      --panel:rgba(255,255,255,0.06);
+      --line:rgba(255,255,255,0.10);
+      --text:#eef6ff;
+      --muted:#a9c0d6;
+      --gold:#ffd27a;
+      --sea:#53c8ff;
+      --sky:#8de7ff;
+      --grad:linear-gradient(120deg,#ffd27a 0%,#53c8ff 52%,#8de7ff 100%);
+      --shadow:0 20px 60px rgba(0,0,0,0.28);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:"Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 16% 10%,rgba(255,210,122,0.16),transparent 24%),
+        radial-gradient(circle at 84% 18%,rgba(83,200,255,0.18),transparent 26%),
+        radial-gradient(circle at 50% 110%,rgba(141,231,255,0.10),transparent 34%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+    .scroll-progress{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:3px;
+      z-index:30;
+      background:rgba(255,255,255,0.04);
+      pointer-events:none;
+    }
+    .scroll-progress span{
+      display:block;
+      width:0;
+      height:100%;
+      background:var(--grad);
+      box-shadow:0 0 18px rgba(83,200,255,0.30);
+      transition:width .12s linear;
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%}
+    .wrap{width:min(1180px,calc(100% - 34px));margin:0 auto}
+    .top{
+      padding:28px 0 8px;
+      position:sticky;
+      top:0;
+      z-index:10;
+      backdrop-filter:blur(16px);
+      background:linear-gradient(180deg,rgba(7,17,26,0.88),rgba(7,17,26,0.32));
+    }
+    .back{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 16px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.14);
+      background:rgba(255,255,255,0.05);
+      color:var(--gold);
+      font-size:14px;
+      font-weight:800;
+    }
+    .hero{
+      padding:38px 0 36px;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    .hero-card,
+    .city-card,
+    .machine,
+    .section-card,
+    .list-card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:30px;
+      box-shadow:var(--shadow);
+    }
+    .hero-card{
+      padding:34px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset:auto -10% -38% 12%;
+      height:260px;
+      background:radial-gradient(circle,rgba(83,200,255,0.18),transparent 60%);
+      pointer-events:none;
+    }
+    .kicker{
+      display:inline-block;
+      letter-spacing:.34em;
+      text-transform:uppercase;
+      color:var(--gold);
+      font-size:12px;
+      font-weight:800;
+    }
+    .title{
+      margin-top:12px;
+      font-size:clamp(34px,5.2vw,72px);
+      line-height:1.02;
+      font-weight:900;
+      letter-spacing:-0.05em;
+    }
+    .grad{
+      background:var(--grad);
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    .lead{
+      margin-top:18px;
+      color:var(--muted);
+      line-height:1.95;
+      font-size:16px;
+      max-width:780px;
+    }
+    .hero-tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:22px;
+    }
+    .hero-tags span{
+      padding:9px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.12);
+      background:rgba(255,255,255,0.05);
+      color:#dff5ff;
+      font-size:13px;
+      font-weight:700;
+    }
+    .memory-shell{
+      margin-bottom:26px;
+      padding:28px;
+      border-radius:30px;
+      background:
+        linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03)),
+        rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.10);
+      box-shadow:var(--shadow);
+    }
+    .memory-top{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+    }
+    .memory-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.12);
+      background:rgba(255,255,255,0.05);
+      color:#edf8ff;
+      font-size:13px;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+    }
+    .memory-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:var(--gold);
+      box-shadow:0 0 12px rgba(255,210,122,0.66);
+    }
+    .memory-copy{
+      max-width:720px;
+      color:var(--muted);
+      line-height:1.85;
+      font-size:15px;
+    }
+    .memory-grid{
+      margin-top:22px;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:18px;
+    }
+    .memory-card{
+      padding:22px;
+      border-radius:24px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .memory-card h3{
+      font-size:22px;
+      font-weight:900;
+    }
+    .memory-card p{
+      margin-top:10px;
+      color:var(--muted);
+      line-height:1.85;
+      font-size:14px;
+    }
+    .memory-route{
+      margin-top:18px;
+      display:grid;
+      gap:12px;
+    }
+    .memory-node{
+      display:grid;
+      grid-template-columns:auto 1fr auto;
+      gap:14px;
+      align-items:center;
+      padding:14px 16px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .memory-icon{
+      width:40px;
+      height:40px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg,rgba(255,210,122,0.18),rgba(83,200,255,0.16));
+      border:1px solid rgba(255,255,255,0.10);
+      font-weight:900;
+    }
+    .memory-node strong{
+      display:block;
+      font-size:17px;
+      font-weight:900;
+    }
+    .memory-node span{
+      display:block;
+      margin-top:4px;
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+    }
+    .memory-node em{
+      font-style:normal;
+      color:var(--sea);
+      font-size:12px;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      font-weight:800;
+    }
+    .memory-tags{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+    .memory-tag{
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .memory-tag strong{
+      display:block;
+      font-size:16px;
+      font-weight:900;
+    }
+    .memory-tag p{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.75;
+    }
+    .film-shell{
+      padding:28px;
+      border-radius:30px;
+      background:
+        linear-gradient(180deg,rgba(255,255,255,0.06),rgba(255,255,255,0.03)),
+        rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.10);
+      box-shadow:var(--shadow);
+    }
+    .film-top{
+      display:flex;
+      justify-content:space-between;
+      gap:18px;
+      align-items:flex-start;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .film-copy{
+      max-width:720px;
+      color:var(--muted);
+      line-height:1.85;
+      font-size:15px;
+    }
+    .film-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:16px;
+    }
+    .film-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:11px 16px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.12);
+      background:rgba(255,255,255,0.05);
+      color:#eff9ff;
+      font-size:13px;
+      font-weight:800;
+      transition:transform .18s ease,border-color .18s ease,background .18s ease;
+    }
+    .film-link:hover{
+      transform:translateY(-2px);
+      border-color:rgba(255,210,122,0.32);
+      background:rgba(255,255,255,0.08);
+    }
+    .film-link.primary{
+      color:#08131d;
+      background:var(--grad);
+      border-color:transparent;
+    }
+    .film-stage{
+      position:relative;
+      overflow:hidden;
+      border-radius:26px;
+      border:1px solid rgba(255,255,255,0.10);
+      background:
+        radial-gradient(circle at 15% 20%,rgba(255,210,122,0.18),transparent 25%),
+        radial-gradient(circle at 85% 15%,rgba(83,200,255,0.18),transparent 25%),
+        #030811;
+      padding:14px;
+    }
+    .film-stage::before{
+      content:"CITY FILM";
+      position:absolute;
+      top:18px;
+      right:22px;
+      z-index:2;
+      color:rgba(255,255,255,0.2);
+      font-size:11px;
+      letter-spacing:.34em;
+      font-weight:900;
+      pointer-events:none;
+    }
+    .film-frame{
+      position:relative;
+      width:100%;
+      aspect-ratio:16/9;
+      border-radius:18px;
+      overflow:hidden;
+      background:#000;
+    }
+    .film-frame iframe{
+      width:100%;
+      height:100%;
+      border:0;
+      display:block;
+    }
+    .film-note{
+      margin-top:16px;
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+      color:#dcefff;
+      font-size:13px;
+      letter-spacing:.04em;
+    }
+    .film-note span{
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .city-card{
+      min-height:100%;
+      overflow:hidden;
+      position:relative;
+    }
+    .city-card img{
+      width:100%;
+      height:100%;
+      min-height:340px;
+      object-fit:cover;
+      filter:saturate(1.02) contrast(1.02);
+    }
+    .city-overlay{
+      position:absolute;
+      inset:0;
+      padding:24px;
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      background:linear-gradient(180deg,rgba(7,17,26,0.04),rgba(7,17,26,0.76));
+    }
+    .city-overlay h2{
+      font-size:30px;
+      font-weight:900;
+    }
+    .city-overlay p{
+      margin-top:10px;
+      color:#dceeff;
+      line-height:1.8;
+      font-size:15px;
+      max-width:420px;
+    }
+    .block{padding:0 0 26px}
+    .machine{
+      padding:28px;
+    }
+    .machine-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:16px;
+      margin-bottom:20px;
+    }
+    .machine-top p{
+      max-width:720px;
+      color:var(--muted);
+      line-height:1.8;
+      font-size:15px;
+    }
+    .machine-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+    .slot{
+      padding:18px;
+      border-radius:24px;
+      border:1px solid rgba(255,255,255,0.10);
+      background:
+        linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.03)),
+        rgba(5,13,22,0.68);
+    }
+    .slot-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .slot-head h3{
+      font-size:22px;
+      font-weight:900;
+    }
+    .slot-head span{
+      color:var(--gold);
+      font-size:12px;
+      letter-spacing:.18em;
+      font-weight:800;
+      text-transform:uppercase;
+    }
+    .screen{
+      margin-top:16px;
+      padding:14px;
+      border-radius:22px;
+      background:#030811;
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .screen-visual,
+    .card-visual{
+      position:relative;
+      overflow:hidden;
+      border-radius:16px;
+      background:#07111a;
+    }
+    .screen img{
+      width:100%;
+      height:270px;
+      object-fit:cover;
+    }
+    .image-fallback{
+      display:none;
+      align-items:flex-end;
+      width:100%;
+      min-height:270px;
+      padding:18px;
+      background:
+        radial-gradient(circle at 24% 24%,rgba(255,210,122,0.30),transparent 28%),
+        radial-gradient(circle at 78% 18%,rgba(83,200,255,0.28),transparent 26%),
+        linear-gradient(135deg,#0b1824,#102c46 54%,#123a4f);
+      color:#f5fbff;
+    }
+    .image-fallback strong{
+      display:block;
+      font-size:28px;
+      line-height:1.05;
+      font-weight:900;
+      letter-spacing:-0.04em;
+    }
+    .image-fallback span{
+      display:block;
+      margin-top:8px;
+      color:#d6ecff;
+      font-size:14px;
+      line-height:1.7;
+    }
+    .screen-meta{
+      margin-top:14px;
+    }
+    .screen-meta strong{
+      display:block;
+      font-size:24px;
+      font-weight:900;
+    }
+    .screen-meta p{
+      margin-top:10px;
+      color:var(--muted);
+      line-height:1.85;
+      font-size:15px;
+      min-height:84px;
+    }
+    .slot-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+    .btn,
+    .link-btn{
+      border:0;
+      cursor:pointer;
+      font:inherit;
+    }
+    .btn{
+      padding:12px 18px;
+      border-radius:999px;
+      background:linear-gradient(120deg,#ffd27a,#53c8ff);
+      color:#07111a;
+      font-weight:900;
+      transition:transform .18s ease,box-shadow .18s ease;
+      box-shadow:0 12px 28px rgba(83,200,255,0.18);
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .link-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:12px 18px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.14);
+      background:rgba(255,255,255,0.05);
+      color:#e9f7ff;
+      font-weight:800;
+    }
+    .section-card{
+      padding:28px;
+    }
+    .section-card h2{
+      font-size:34px;
+      font-weight:900;
+    }
+    .section-card p{
+      margin-top:10px;
+      color:var(--muted);
+      line-height:1.9;
+      font-size:15px;
+      max-width:820px;
+    }
+    .list{
+      margin-top:20px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:20px;
+    }
+    .list-card{
+      overflow:hidden;
+    }
+    .list-card img{
+      width:100%;
+      height:280px;
+      object-fit:cover;
+    }
+    .card-visual .image-fallback{
+      min-height:280px;
+      border-radius:0;
+    }
+    .list-copy{
+      padding:20px;
+    }
+    .list-copy h3{
+      font-size:24px;
+      font-weight:900;
+    }
+    .list-copy p{
+      margin-top:10px;
+      color:var(--muted);
+      line-height:1.85;
+      font-size:15px;
+    }
+    .mini-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      margin-top:14px;
+      color:var(--sky);
+      font-size:14px;
+      font-weight:800;
+    }
+    .scenery-entry{
+      width:100%;
+      border:0;
+      padding:0;
+      text-align:left;
+      background:transparent;
+      color:inherit;
+      cursor:pointer;
+    }
+    .scenery-entry .mini-link{
+      background:none;
+      border:0;
+      padding:0;
+    }
+    .spotlight{
+      margin-top:24px;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:20px;
+      align-items:stretch;
+    }
+    .spotlight-stage,
+    .spotlight-panel{
+      border-radius:28px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.10);
+      background:
+        linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.03)),
+        rgba(5,13,22,0.68);
+      box-shadow:var(--shadow);
+    }
+    .spotlight-stage{
+      min-height:440px;
+    }
+    .spotlight-stage .screen-visual{
+      height:100%;
+      border-radius:0;
+    }
+    .spotlight-stage img{
+      width:100%;
+      height:100%;
+      min-height:440px;
+      object-fit:cover;
+    }
+    .spotlight-stage .image-fallback{
+      min-height:440px;
+      height:100%;
+      padding:30px;
+      align-items:flex-end;
+    }
+    .spotlight-panel{
+      padding:26px;
+      display:flex;
+      flex-direction:column;
+    }
+    .spotlight-kicker{
+      color:var(--gold);
+      letter-spacing:.24em;
+      text-transform:uppercase;
+      font-size:12px;
+      font-weight:800;
+    }
+    .spotlight-panel h3{
+      margin-top:10px;
+      font-size:36px;
+      line-height:1.05;
+      font-weight:900;
+      letter-spacing:-0.04em;
+    }
+    .spotlight-panel > p{
+      margin-top:14px;
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.9;
+    }
+    .spotlight-controls{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-top:18px;
+      flex-wrap:wrap;
+    }
+    .nav-btn{
+      border:1px solid rgba(255,255,255,0.14);
+      background:rgba(255,255,255,0.05);
+      color:#eef6ff;
+      padding:12px 16px;
+      border-radius:999px;
+      font:inherit;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .spotlight-counter{
+      color:#d8ecff;
+      font-size:14px;
+      font-weight:700;
+    }
+    .slide-title{
+      margin-top:22px;
+      font-size:24px;
+      font-weight:900;
+    }
+    .slide-note{
+      margin-top:10px;
+      color:var(--muted);
+      line-height:1.85;
+      font-size:15px;
+    }
+    .thumb-strip{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:18px;
+    }
+    .thumb-btn{
+      border:1px solid rgba(255,255,255,0.10);
+      background:rgba(255,255,255,0.04);
+      color:#e6f4ff;
+      border-radius:18px;
+      padding:14px;
+      text-align:left;
+      font:inherit;
+      cursor:pointer;
+      transition:transform .18s ease,border-color .18s ease,background .18s ease;
+    }
+    .thumb-btn:hover{
+      transform:translateY(-2px);
+      border-color:rgba(255,210,122,0.30);
+    }
+    .thumb-btn.active{
+      border-color:rgba(83,200,255,0.52);
+      background:rgba(83,200,255,0.10);
+    }
+    .thumb-btn strong{
+      display:block;
+      font-size:15px;
+      font-weight:900;
+    }
+    .thumb-btn span{
+      display:block;
+      margin-top:6px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.6;
+    }
+    .spotlight-tip{
+      margin-top:20px;
+      padding:14px 16px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      color:#d9eeff;
+      font-size:14px;
+      line-height:1.75;
+    }
+    .food-text-tile{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      height:280px;
+      padding:28px;
+      background:
+        radial-gradient(circle at 30% 30%,rgba(255,210,122,0.18),transparent 34%),
+        radial-gradient(circle at 70% 70%,rgba(83,200,255,0.12),transparent 34%),
+        linear-gradient(135deg,#10263a,#08131d);
+      text-align:center;
+    }
+    .food-text-tile strong{
+      font-size:38px;
+      line-height:1.15;
+      font-weight:900;
+      letter-spacing:-0.04em;
+    }
+    .foot{
+      padding:8px 0 60px;
+      color:rgba(238,246,255,0.54);
+      font-size:13px;
+      letter-spacing:.08em;
+    }
+    .jump-top{
+      position:fixed;
+      right:22px;
+      bottom:24px;
+      z-index:20;
+      width:50px;
+      height:50px;
+      border:none;
+      border-radius:50%;
+      cursor:pointer;
+      color:var(--text);
+      font-size:18px;
+      font-weight:900;
+      background:rgba(255,255,255,0.10);
+      border:1px solid rgba(255,255,255,0.10);
+      box-shadow:0 18px 36px rgba(0,0,0,0.24);
+      backdrop-filter:blur(14px);
+      opacity:0;
+      transform:translateY(18px);
+      pointer-events:none;
+      transition:opacity .22s ease,transform .22s ease,background .22s ease;
+    }
+    .jump-top.show{
+      opacity:1;
+      transform:none;
+      pointer-events:auto;
+    }
+    .jump-top:hover{
+      background:rgba(255,255,255,0.16);
+    }
+    @media (max-width:920px){
+      .hero,
+      .machine-grid,
+      .list{
+        grid-template-columns:1fr;
+      }
+      .memory-grid,
+      .machine-top{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .spotlight{
+        grid-template-columns:1fr;
+      }
+      .screen img,
+      .list-card img,
+      .food-text-tile{
+        height:240px;
+      }
+      .spotlight-stage,
+      .spotlight-stage img,
+      .spotlight-stage .image-fallback{
+        min-height:300px;
+      }
+      .thumb-strip{
+        grid-template-columns:1fr;
+      }
+      .memory-tags{
+        grid-template-columns:1fr;
+      }
+      .film-note{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="top">
+    <div class="wrap">
+      <a class="back" href="index.html?skipIntro=1">← 返回主页</a>
+    </div>
+  </div>
+
+  <header class="wrap hero">
+    <section class="hero-card">
+      <div class="kicker">Wenzhou Memory</div>
+      <h1 class="title">这是我想认真介绍给你的<span class="grad">温州</span></h1>
+      <p class="lead">如果说“莫回头”是我现在往前走的劲，那温州大概就是这股劲最早的底色。它不只是我身份证上的籍贯，更像是一种气质来源: 有山有海，有烟火，有会拼会闯的人，也有很细很暖的日常味道。</p>
+      <p class="lead">所以这页我不想只做成普通图文介绍，我想把它做成一个有点好玩的“随机抽取机”。
+        你可以随手抽一个景点，也可以抽一道温州味道，像突然翻到我家乡的一张卡片。</p>
+      <div class="hero-tags">
+        <span>山海温州</span>
+        <span>温润之州</span>
+        <span>风景随机掉落</span>
+        <span>美食盲盒模式</span>
+      </div>
+    </section>
+
+    <section class="city-card">
+      <img src="img/wenzhou-jiangxinyu-1.jpg" alt="温州城市风景">
+      <div class="city-overlay">
+        <div class="kicker">City Vibe</div>
+        <h2>温州，山海和人情味都很浓</h2>
+        <p>外人先想到的可能是做生意、江南皮革厂和黄鹤老板；但我想到的，是楠溪江的水、雁荡山的风、南麂列岛的海，还有早餐摊上热气腾腾的糯米饭。</p>
+      </div>
+    </section>
+  </header>
+
+  <section class="wrap block">
+    <div class="memory-shell">
+      <div class="memory-top">
+        <div class="memory-badge"><span class="memory-dot"></span>Memory Map Module Online</div>
+        <p class="memory-copy">这页我想做的不是“景点推荐”，而是把温州作为我个人系统里的一个记忆模块来展示。它解释的是我的来处、气质来源和很多习惯背后的底色。</p>
+      </div>
+      <div class="memory-grid">
+        <article class="memory-card">
+          <h3>从家乡到底色</h3>
+          <p>温州对我来说不只是出生地，更像一种长期影响我的气质来源。它把山海感、烟火气、会做事的人情味，还有一点想闯的劲，都慢慢放进了我后来的性格里。</p>
+          <div class="memory-route">
+            <div class="memory-node">
+              <div class="memory-icon">01</div>
+              <div>
+                <strong>山海风景</strong>
+                <span>Scenery · 江 / 岛 / 山 / 海</span>
+              </div>
+              <em>Origin</em>
+            </div>
+            <div class="memory-node">
+              <div class="memory-icon">02</div>
+              <div>
+                <strong>城市烟火</strong>
+                <span>Breakfast / 小吃 / 日常感</span>
+              </div>
+              <em>Memory</em>
+            </div>
+            <div class="memory-node">
+              <div class="memory-icon">03</div>
+              <div>
+                <strong>个人底色</strong>
+                <span>韧劲 / 商业感 / 往前冲</span>
+              </div>
+              <em>Active</em>
+            </div>
+          </div>
+        </article>
+        <article class="memory-card">
+          <h3>这页的玩法逻辑</h3>
+          <p>上面的随机抽取机是“盲盒入口”，下面的风景卡和多图翻页是“记忆展开”。我想让别人不是只看见景点名，而是顺着这些画面，慢慢理解我为什么会喜欢温州。</p>
+          <div class="memory-tags">
+            <div class="memory-tag">
+              <strong>风景盲盒</strong>
+              <p>先随机掉落一个地方，让页面有点探索感。</p>
+            </div>
+            <div class="memory-tag">
+              <strong>美食盲盒</strong>
+              <p>把家乡味道做成可以抽到的小记忆片段。</p>
+            </div>
+            <div class="memory-tag">
+              <strong>多图展开</strong>
+              <p>一个景点不只放一张图，而是能左右翻页慢慢看。</p>
+            </div>
+            <div class="memory-tag">
+              <strong>系统模块</strong>
+              <p>这页不是独立旅游页，而是我成长系统里的“来处模块”。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="film-shell">
+      <div class="film-top">
+        <div>
+          <div class="kicker">City Opening Film</div>
+          <h2 class="title" style="font-size:clamp(28px,4vw,46px);margin-top:10px;">先看一段<span class="grad">温州开场片</span></h2>
+        </div>
+        <p class="film-copy">这一段我放在抽取机前面，像进入温州模块之前的情绪预热。先用影像感受城市的山海、街巷和节奏，再去抽风景和美食，整个体验会更完整。</p>
+      </div>
+      <div class="film-stage">
+        <div class="film-frame">
+          <iframe
+            src="https://player.bilibili.com/player.html?bvid=BV1mm421N7zt&page=1&high_quality=1&danmaku=0"
+            title="这里是温州"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+      <div class="film-actions">
+        <a class="film-link primary" href="https://www.bilibili.com/video/BV1mm421N7zt/?share_source=copy_web&vd_source=bf434f45361f48a94d624f4442d76fdd" target="_blank" rel="noreferrer">打开 B 站原视频</a>
+        <a class="film-link" href="#scenerySpotlight">直接进入风景记忆</a>
+      </div>
+      <div class="film-note">
+        <span>适合放在这里的原因：先建立情绪，再进入互动。</span>
+        <span>如果本地浏览器拦截嵌入，也可以直接点上面的 B 站按钮。</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section class="wrap block">
+      <div class="machine">
+        <div class="machine-top">
+          <div>
+            <div class="kicker">Lucky Draw</div>
+            <h2 class="title" style="font-size:clamp(28px,4vw,46px);margin-top:10px;">抽一张<span class="grad">温州卡</span></h2>
+          </div>
+          <p>左边抽风景，右边抽美食。每次点按钮都会随机滚动一小段再停下来，做的就是“家乡盲盒”那种感觉。抽中了喜欢的，还可以点进去看原图来源。</p>
+        </div>
+
+        <div class="machine-grid">
+          <section class="slot">
+            <div class="slot-head">
+              <h3>风景抽取机</h3>
+              <span>Scenery</span>
+            </div>
+            <div class="screen">
+              <div class="screen-visual">
+                <img id="sceneryImage" src="" alt="温州风景">
+                <div class="image-fallback" id="sceneryFallback"></div>
+              </div>
+              <div class="screen-meta">
+                <strong id="sceneryTitle"></strong>
+                <p id="sceneryDesc"></p>
+              </div>
+            </div>
+            <div class="slot-actions">
+              <button class="btn" id="drawScenery">随机抽景点</button>
+              <a class="link-btn" id="scenerySource" href="#" target="_blank" rel="noreferrer">打开图源</a>
+            </div>
+          </section>
+
+          <section class="slot">
+            <div class="slot-head">
+              <h3>美食抽取机</h3>
+              <span>Food</span>
+            </div>
+            <div class="screen">
+              <div class="screen-visual">
+                <img id="foodImage" src="" alt="温州美食">
+                <div class="image-fallback" id="foodFallback"></div>
+              </div>
+              <div class="screen-meta">
+                <strong id="foodTitle"></strong>
+                <p id="foodDesc"></p>
+              </div>
+            </div>
+            <div class="slot-actions">
+              <button class="btn" id="drawFood">随机抽美食</button>
+              <a class="link-btn" id="foodSource" href="#" target="_blank" rel="noreferrer">打开图源</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block">
+      <div class="section-card">
+        <div class="kicker">Scenery</div>
+        <h2>家乡风景</h2>
+        <p>如果有人问我，温州适合怎么玩，我会先推这几张“基本款”: 有岛、有山、有江、有海。它们放在一起，基本就把我心里的温州轮廓勾出来了。</p>
+        <div class="list" id="sceneryList"></div>
+        <div class="spotlight" id="scenerySpotlight">
+          <div class="spotlight-stage">
+            <div class="screen-visual">
+              <img id="spotlightImage" src="" alt="温州景点组图">
+              <div class="image-fallback" id="spotlightFallback"></div>
+            </div>
+          </div>
+          <div class="spotlight-panel">
+            <div class="spotlight-kicker">Scenery Gallery</div>
+            <h3 id="spotlightTitle"></h3>
+            <p id="spotlightDesc"></p>
+            <div class="spotlight-controls">
+              <button class="nav-btn" id="spotlightPrev">← 上一张</button>
+              <button class="nav-btn" id="spotlightNext">下一张 →</button>
+              <span class="spotlight-counter" id="spotlightCounter"></span>
+            </div>
+            <div class="slide-title" id="spotlightSlideTitle"></div>
+            <div class="slide-note" id="spotlightSlideNote"></div>
+            <div class="thumb-strip" id="spotlightThumbs"></div>
+            <div class="spotlight-tip">现在除了江心屿之外，我也先把楠溪江、雁荡山和南麂列岛补成了 4 张一组。后面如果你再给我更好的原图，我还能继续无缝替换升级。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap block">
+      <div class="section-card">
+        <div class="kicker">Food</div>
+        <h2>家乡美食</h2>
+        <p>温州的吃，很多都不是那种特别夸张的大菜，但它们很有记忆点。尤其是早餐、街边小吃和很本地的口味，吃起来会有一种“这就是家里那边的感觉”。</p>
+        <div class="list" id="foodList"></div>
+        <div class="spotlight" id="foodSpotlight">
+          <div class="spotlight-stage">
+            <div class="screen-visual">
+              <img id="foodSpotlightImage" src="" alt="温州美食组图">
+              <div class="image-fallback" id="foodSpotlightFallback"></div>
+            </div>
+          </div>
+          <div class="spotlight-panel">
+            <div class="spotlight-kicker">Food Gallery</div>
+            <h3 id="foodSpotlightTitle"></h3>
+            <p id="foodSpotlightDesc"></p>
+            <div class="spotlight-controls">
+              <button class="nav-btn" id="foodSpotlightPrev">← 上一张</button>
+              <button class="nav-btn" id="foodSpotlightNext">下一张 →</button>
+              <span class="spotlight-counter" id="foodSpotlightCounter"></span>
+            </div>
+            <div class="slide-title" id="foodSpotlightSlideTitle"></div>
+            <div class="slide-note" id="foodSpotlightSlideNote"></div>
+            <div class="thumb-strip" id="foodSpotlightThumbs"></div>
+            <div class="spotlight-tip">温州美食这块我也补成了 4 张一组。这样不只是“列个名字”，而是真的能把一道味道翻开来看。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap foot">© 苏航正 · 温州小页 · 山海和烟火气都是真的</div>
+  <button class="jump-top" id="jumpTop" type="button" aria-label="回到顶部">↑</button>
+
+  <script>
+    const sceneryData = [
+      {
+        title: "江心屿",
+        image: "img/wenzhou-jiangxinyu-1.jpg",
+        source: "https://en.wikipedia.org/wiki/Jiangxin_Temple",
+        desc: "它像温州城里一块很有辨识度的水上地标。江心寺、古塔、江风都在这里，属于那种第一次来温州也很值得先去感受的地方。",
+        fallback: "水中小岛、古塔和江风，是很多人对温州的第一印象。",
+        gallery: [
+          { title: "江面主视角", note: "这一张先把江心屿最直观的整体感带出来，适合作为第一眼的开场。", image: "img/wenzhou-jiangxinyu-1.jpg" },
+          { title: "江心寺", note: "江心寺会把这个景点的人文和历史感一下拉起来，是很关键的一张。", image: "img/wenzhou-jiangxinyu-jiangxinsi.jpg" },
+          { title: "革命历史纪念馆", note: "这张更偏内容补充，让江心屿不只是风景，也有更完整的文化层次。", image: "img/wenzhou-jiangxinyu-history-museum.jpg" },
+          { title: "英国领事馆旧址", note: "旧址会让整个景点更有年代感，也更适合做网页里的“细节页”一张。", image: "img/wenzhou-jiangxinyu-consulate.jpg" },
+          { title: "西塔", note: "最后用塔来收尾很合适，能把江心屿那种古意和辨识度稳稳落住。", image: "img/wenzhou-jiangxinyu-west-tower.jpg" }
+        ]
+      },
+      {
+        title: "楠溪江",
+        image: "img/wenzhou-nanxijiang-main.jpg",
+        source: "https://wzr-share.wzqmt.com/top/folder22/2023-08-23/59IASJTEr5YIcnwV.html",
+        desc: "楠溪江给人的感觉很干净、很松弛。水、桥、滩林和村落连在一起，不是轰炸式震撼，而是越看越舒服。",
+        fallback: "清水、滩林和古村慢慢铺开，是很适合发呆的一条江。",
+        gallery: [
+          { title: "江面全景", note: "先放一张很开阔的江景，最好有水面和岸边植被。", image: "img/wenzhou-nanxijiang-main.jpg" },
+          { title: "古桥村落", note: "这一张更偏桥和沿岸村落，把楠溪江的人文感拉出来。", image: "img/wenzhou-nanxijiang-2.jpg" },
+          { title: "滩林层次", note: "第三张更像河滩、岸树和水线的组合，节奏会柔一些。", image: "img/wenzhou-nanxijiang-3.jpg" },
+          { title: "夏日氛围", note: "最后一张放更亮一点的夏日感，会更像能走进去的楠溪江。", image: "img/wenzhou-nanxijiang-4.jpg" }
+        ]
+      },
+      {
+        title: "雁荡山",
+        image: "img/wenzhou-yandangshan-main.jpg",
+        source: "https://wzr-share.wzqmt.com/top/folder22/2023-08-23/59IASJTEr5YIcnwV.html",
+        desc: "雁荡山是温州很经典的一张名片。峰、石、云、瀑叠在一起，很适合做那种“来一趟就能留下强烈印象”的景点。",
+        fallback: "山体很有辨识度，风景是那种一眼就能记住的硬朗感。",
+        gallery: [
+          { title: "山体全貌", note: "第一张先把雁荡山最有识别度的峰体放出来，气势最重要。", image: "img/wenzhou-yandangshan-main.jpg" },
+          { title: "云雾层次", note: "第二张补一张不同构图的山体图，整体会更立体。", image: "img/wenzhou-yandangshan-2.jpg" },
+          { title: "局部层次", note: "第三张我做成了局部近景版，让山体纹理更明显。", image: "img/wenzhou-yandangshan-3.jpg" },
+          { title: "构图细节", note: "第四张再用一个不同取景收尾，把雁荡山的硬朗感锁住。", image: "img/wenzhou-yandangshan-4.jpg" }
+        ]
+      },
+      {
+        title: "南麂列岛",
+        image: "img/wenzhou-nanji-main.jpg",
+        source: "https://wzr-share.wzqmt.com/top/folder22/2023-08-23/59IASJTEr5YIcnwV.html",
+        desc: "如果说温州的海应该长什么样，我脑子里会先跳出南麂列岛。蓝、开阔、带一点离城市远一点的自由感。",
+        fallback: "海风、岛礁和大片蓝色，会把温州的另一面完全打开。",
+        gallery: [
+          { title: "海岛全景", note: "第一张最好是大片蓝海和岛礁，先把‘南麂’的开阔感打出来。", image: "img/wenzhou-nanji-main.jpg" },
+          { title: "海天分层", note: "第二张更偏海天层次和远景，整体会更开阔。", image: "img/wenzhou-nanji-2.jpg" },
+          { title: "海岸细节", note: "第三张加入更靠近海面的视角，让页面节奏更丰富。", image: "img/wenzhou-nanji-3.jpg" },
+          { title: "色调变化", note: "第四张把颜色和构图再拉开一点，让南麂列岛看起来不单调。", image: "img/wenzhou-nanji-4.jpg" }
+        ]
+      }
+    ];
+
+    const foodData = [
+      {
+        title: "温州糯米饭",
+        image: "img/food-nuomifan-1.jpg",
+        source: "https://www.woshiji.cn/show-20-3010-1.html",
+        desc: "这是很有代表性的温州早餐之一。糯、香、顶饱，而且很有本地早晨的烟火气。",
+        fallback: "温州早餐里很有代表性的一种，一看就很有本地生活感。",
+        gallery: [
+          { title: "早餐主视角", note: "第一张先把糯米饭最经典的早餐感摆出来。", image: "img/food-nuomifan-1.jpg" },
+          { title: "配料细节", note: "第二张更适合看配料和颗粒感，会更有食欲。", image: "img/food-nuomifan-2.jpg" },
+          { title: "近景口感", note: "第三张让人更容易想象这道东西吃起来的感觉。", image: "img/food-nuomifan-3.jpg" },
+          { title: "早餐氛围", note: "最后一张用更生活流一点的画面收尾。", image: "img/food-nuomifan-4.jpg" }
+        ]
+      },
+      {
+        title: "温州馄饨",
+        image: "img/food-huntun-1.jpg",
+        source: "https://travel.qunar.com/p-pl5242589",
+        desc: "汤头清爽，入口顺，属于那种看着朴素但很容易吃出熟悉感的味道。",
+        fallback: "看着朴素，但很容易让人记住那种清爽的热乎劲。",
+        gallery: [
+          { title: "汤碗主图", note: "第一张先把最直观的温州馄饨状态放出来。", image: "img/food-huntun-1.jpg" },
+          { title: "馅与汤感", note: "第二张更能体现这道东西的热汤和饱满感。", image: "img/food-huntun-2.jpg" },
+          { title: "近景细节", note: "第三张适合看皮和馅，画面会更具体。", image: "img/food-huntun-3.jpg" },
+          { title: "生活化一碗", note: "最后一张更像日常真正会端上桌的样子。", image: "img/food-huntun-4.jpg" }
+        ]
+      },
+      {
+        title: "灯盏糕",
+        image: "img/food-dengzhangao-1.jpg",
+        source: "https://www.douguo.com/cookbook/3163579.html",
+        desc: "外壳炸得酥，里面是萝卜丝一类的馅，街边感很强，拿在手里就很像温州小吃的节奏。",
+        fallback: "很有街边感的一种小吃，炸物的香气和手拿感都很强。",
+        gallery: [
+          { title: "整只主图", note: "先放完整形态，第一眼就知道这是小吃摊上的角色。", image: "img/food-dengzhangao-1.jpg" },
+          { title: "外壳酥感", note: "第二张更适合看外壳质感和炸物状态。", image: "img/food-dengzhangao-2.jpg" },
+          { title: "内馅感觉", note: "第三张把内里的馅和层次感补出来。", image: "img/food-dengzhangao-3.jpg" },
+          { title: "街头氛围", note: "第四张用更接近街边小吃的画面收尾。", image: "img/food-dengzhangao-4.jpg" }
+        ]
+      },
+      {
+        title: "平阳炒粉干",
+        image: "img/food-chaofengan-1.jpg",
+        source: "https://www.xiachufang.com/search/?keyword=%E5%B9%B3%E9%98%B3%E7%82%92%E7%B2%89%E5%B9%B2",
+        desc: "这道很有温州辨识度，锅气和细粉本身就很有家乡感。我先补了一组炒粉干图，让这一栏也完整落地。",
+        fallback: "细粉、锅气和热乎的配料感，很容易让人想到街边现炒的状态。",
+        gallery: [
+          { title: "起筷主图", note: "第一张有动作感，很适合做这道菜的开场。", image: "img/food-chaofengan-1.jpg" },
+          { title: "整盘状态", note: "第二张把整盘炒粉干的丰富配料带出来。", image: "img/food-chaofengan-2.jpg" },
+          { title: "锅气细节", note: "第三张更适合看细粉本身的线条和锅气。", image: "img/food-chaofengan-3.jpg" },
+          { title: "家常版本", note: "第四张用更日常的一种做法收尾，也很有生活感。", image: "img/food-chaofengan-4.jpg" }
+        ]
+      }
+    ];
+
+    function renderCard(item, isFood) {
+      const dataAttr = isFood ? `data-food-index="${foodData.indexOf(item)}"` : `data-scenery-index="${sceneryData.indexOf(item)}"`;
+      return `
+        <article class="list-card">
+          <button class="scenery-entry" type="button" ${dataAttr}>
+            <div class="card-visual">
+              <img src="${item.image}" alt="${item.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="image-fallback"><div><strong>${item.title}</strong><span>${item.fallback || item.desc}</span></div></div>
+            </div>
+            <div class="list-copy">
+              <h3>${item.title}</h3>
+              <p>${item.desc}</p>
+              <span class="mini-link">${isFood ? "查看四图食谱 →" : "查看多图翻页 →"}</span>
+            </div>
+          </button>
+        </article>
+      `;
+    }
+
+    function fillList(targetId, data, isFood) {
+      const target = document.getElementById(targetId);
+      target.innerHTML = data.map(item => renderCard(item, isFood)).join("");
+    }
+
+    function setSlot(prefix, item) {
+      const image = document.getElementById(prefix + "Image");
+      const title = document.getElementById(prefix + "Title");
+      const desc = document.getElementById(prefix + "Desc");
+      const source = document.getElementById(prefix + "Source");
+      const fallback = document.getElementById(prefix + "Fallback");
+      fallback.innerHTML = `<div><strong>${item.title}</strong><span>${item.fallback || item.desc}</span></div>`;
+      if (item.image) {
+        fallback.style.display = "none";
+        image.style.display = "block";
+        image.onerror = function(){
+          image.style.display = "none";
+          fallback.style.display = "flex";
+        };
+        image.src = item.image;
+      } else {
+        image.style.display = "none";
+        fallback.style.display = "flex";
+      }
+      image.alt = item.title;
+      title.textContent = item.title;
+      desc.textContent = item.desc;
+      source.href = item.source;
+    }
+
+    function randomDraw(data, prefix, buttonId) {
+      const button = document.getElementById(buttonId);
+      let count = 0;
+      let lastItem = data[0];
+      button.disabled = true;
+      button.textContent = "抽取中...";
+      const timer = setInterval(() => {
+        const item = data[Math.floor(Math.random() * data.length)];
+        lastItem = item;
+        setSlot(prefix, item);
+        count += 1;
+        if (count >= 12) {
+          clearInterval(timer);
+          button.disabled = false;
+          button.textContent = prefix === "scenery" ? "再抽一次景点" : "再抽一道美食";
+          if (prefix === "scenery") {
+            openScenerySpotlight(data.indexOf(lastItem));
+          } else {
+            openFoodSpotlight(data.indexOf(lastItem));
+          }
+        }
+      }, 120);
+    }
+
+    let spotlightSceneryIndex = 0;
+    let spotlightGalleryIndex = 0;
+
+    function updateSpotlight() {
+      const scenery = sceneryData[spotlightSceneryIndex];
+      const slide = scenery.gallery[spotlightGalleryIndex];
+      const image = document.getElementById("spotlightImage");
+      const fallback = document.getElementById("spotlightFallback");
+      document.getElementById("spotlightTitle").textContent = scenery.title;
+      document.getElementById("spotlightDesc").textContent = scenery.desc;
+      document.getElementById("spotlightSlideTitle").textContent = slide.title;
+      document.getElementById("spotlightSlideNote").textContent = slide.note;
+      document.getElementById("spotlightCounter").textContent = (spotlightGalleryIndex + 1) + " / " + scenery.gallery.length;
+      fallback.innerHTML = `<div><strong>${scenery.title}</strong><span>${slide.note}</span></div>`;
+
+      if (slide.image) {
+        fallback.style.display = "none";
+        image.style.display = "block";
+        image.onerror = function(){
+          image.style.display = "none";
+          fallback.style.display = "flex";
+        };
+        image.src = slide.image;
+      } else {
+        image.style.display = "none";
+        fallback.style.display = "flex";
+      }
+
+      const thumbs = document.getElementById("spotlightThumbs");
+      thumbs.innerHTML = scenery.gallery.map((item, index) => `
+        <button class="thumb-btn ${index === spotlightGalleryIndex ? "active" : ""}" type="button" data-gallery-index="${index}">
+          <strong>${item.title}</strong>
+          <span>${item.note}</span>
+        </button>
+      `).join("");
+
+      document.querySelectorAll("[data-scenery-index]").forEach(function(btn){
+        btn.closest(".list-card").style.outline = Number(btn.getAttribute("data-scenery-index")) === spotlightSceneryIndex ? "1px solid rgba(83,200,255,0.42)" : "none";
+      });
+    }
+
+    function openScenerySpotlight(index) {
+      spotlightSceneryIndex = index;
+      spotlightGalleryIndex = 0;
+      updateSpotlight();
+      const spotlight = document.getElementById("scenerySpotlight");
+      if (spotlight) {
+        spotlight.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function moveSpotlight(step) {
+      const gallery = sceneryData[spotlightSceneryIndex].gallery;
+      spotlightGalleryIndex = (spotlightGalleryIndex + step + gallery.length) % gallery.length;
+      updateSpotlight();
+    }
+
+    let foodSpotlightIndex = 0;
+    let foodGalleryIndex = 0;
+
+    function updateFoodSpotlight() {
+      const food = foodData[foodSpotlightIndex];
+      const slide = food.gallery[foodGalleryIndex];
+      const image = document.getElementById("foodSpotlightImage");
+      const fallback = document.getElementById("foodSpotlightFallback");
+      document.getElementById("foodSpotlightTitle").textContent = food.title;
+      document.getElementById("foodSpotlightDesc").textContent = food.desc;
+      document.getElementById("foodSpotlightSlideTitle").textContent = slide.title;
+      document.getElementById("foodSpotlightSlideNote").textContent = slide.note;
+      document.getElementById("foodSpotlightCounter").textContent = (foodGalleryIndex + 1) + " / " + food.gallery.length;
+      fallback.innerHTML = `<div><strong>${food.title}</strong><span>${slide.note}</span></div>`;
+
+      if (slide.image) {
+        fallback.style.display = "none";
+        image.style.display = "block";
+        image.onerror = function(){
+          image.style.display = "none";
+          fallback.style.display = "flex";
+        };
+        image.src = slide.image;
+      } else {
+        image.style.display = "none";
+        fallback.style.display = "flex";
+      }
+
+      const thumbs = document.getElementById("foodSpotlightThumbs");
+      thumbs.innerHTML = food.gallery.map((item, index) => `
+        <button class="thumb-btn ${index === foodGalleryIndex ? "active" : ""}" type="button" data-food-gallery-index="${index}">
+          <strong>${item.title}</strong>
+          <span>${item.note}</span>
+        </button>
+      `).join("");
+
+      document.querySelectorAll("[data-food-index]").forEach(function(btn){
+        btn.closest(".list-card").style.outline = Number(btn.getAttribute("data-food-index")) === foodSpotlightIndex ? "1px solid rgba(83,200,255,0.42)" : "none";
+      });
+    }
+
+    function openFoodSpotlight(index) {
+      foodSpotlightIndex = index;
+      foodGalleryIndex = 0;
+      updateFoodSpotlight();
+      const spotlight = document.getElementById("foodSpotlight");
+      if (spotlight) {
+        spotlight.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function moveFoodSpotlight(step) {
+      const gallery = foodData[foodSpotlightIndex].gallery;
+      foodGalleryIndex = (foodGalleryIndex + step + gallery.length) % gallery.length;
+      updateFoodSpotlight();
+    }
+
+    fillList("sceneryList", sceneryData, false);
+    fillList("foodList", foodData, true);
+    setSlot("scenery", sceneryData[0]);
+    setSlot("food", foodData[0]);
+    updateSpotlight();
+    updateFoodSpotlight();
+
+    document.getElementById("drawScenery").addEventListener("click", function(){
+      randomDraw(sceneryData, "scenery", "drawScenery");
+    });
+    document.getElementById("drawFood").addEventListener("click", function(){
+      randomDraw(foodData, "food", "drawFood");
+    });
+    document.getElementById("spotlightPrev").addEventListener("click", function(){
+      moveSpotlight(-1);
+    });
+    document.getElementById("spotlightNext").addEventListener("click", function(){
+      moveSpotlight(1);
+    });
+    document.getElementById("sceneryList").addEventListener("click", function(event){
+      const button = event.target.closest("[data-scenery-index]");
+      if (!button) return;
+      openScenerySpotlight(Number(button.getAttribute("data-scenery-index")));
+    });
+    document.getElementById("spotlightThumbs").addEventListener("click", function(event){
+      const button = event.target.closest("[data-gallery-index]");
+      if (!button) return;
+      spotlightGalleryIndex = Number(button.getAttribute("data-gallery-index"));
+      updateSpotlight();
+    });
+    document.getElementById("foodSpotlightPrev").addEventListener("click", function(){
+      moveFoodSpotlight(-1);
+    });
+    document.getElementById("foodSpotlightNext").addEventListener("click", function(){
+      moveFoodSpotlight(1);
+    });
+    document.getElementById("foodList").addEventListener("click", function(event){
+      const button = event.target.closest("[data-food-index]");
+      if (!button) return;
+      openFoodSpotlight(Number(button.getAttribute("data-food-index")));
+    });
+    document.getElementById("foodSpotlightThumbs").addEventListener("click", function(event){
+      const button = event.target.closest("[data-food-gallery-index]");
+      if (!button) return;
+      foodGalleryIndex = Number(button.getAttribute("data-food-gallery-index"));
+      updateFoodSpotlight();
+    });
+
+    (function(){
+      const bar = document.getElementById("scrollProgress");
+      const jumpTop = document.getElementById("jumpTop");
+      function update(){
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        if (bar) bar.style.width = (ratio * 100).toFixed(2) + "%";
+        if (jumpTop) jumpTop.classList.toggle("show", window.scrollY > 420);
+      }
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+      if (jumpTop) {
+        jumpTop.addEventListener("click", function(){
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

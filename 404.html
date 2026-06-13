@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面走丢了 · 苏航正</title>
+  <meta http-equiv="refresh" content="2;url=index.html?skipIntro=1">
+  <meta name="theme-color" content="#0d0b12">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <style>
+    :root{
+      --bg:#0d0b12;
+      --panel:rgba(255,255,255,0.06);
+      --line:rgba(255,255,255,0.12);
+      --text:#eef4ff;
+      --muted:#9fb4c8;
+      --grad:linear-gradient(120deg,#ffd27a 0%,#53c8ff 52%,#8de7ff 100%);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      padding:24px;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 18% 18%,rgba(255,210,122,0.18),transparent 24%),
+        radial-gradient(circle at 82% 20%,rgba(83,200,255,0.18),transparent 26%),
+        var(--bg);
+      font-family:"Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;
+    }
+    .card{
+      width:min(640px,100%);
+      padding:36px 30px;
+      border-radius:28px;
+      border:1px solid var(--line);
+      background:var(--panel);
+      text-align:center;
+      backdrop-filter:blur(16px);
+      box-shadow:0 24px 60px rgba(0,0,0,0.3);
+    }
+    .kicker{
+      letter-spacing:.3em;
+      text-transform:uppercase;
+      color:#ffd27a;
+      font-size:12px;
+      font-weight:800;
+    }
+    h1{
+      margin-top:14px;
+      font-size:clamp(32px,6vw,52px);
+      line-height:1.04;
+      font-weight:900;
+    }
+    .grad{
+      background:var(--grad);
+      -webkit-background-clip:text;
+      background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+    p{
+      margin-top:16px;
+      color:var(--muted);
+      line-height:1.9;
+      font-size:15px;
+    }
+    a{
+      display:inline-flex;
+      margin-top:24px;
+      padding:12px 18px;
+      border-radius:999px;
+      text-decoration:none;
+      color:#08131d;
+      font-weight:900;
+      background:var(--grad);
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="kicker">Route Lost</div>
+    <h1>这页走丢了，<span class="grad">带你回主页</span></h1>
+    <p>你访问的链接可能写错了，或者页面已经被调整位置。两秒后会自动回到主页，如果你不想等，也可以直接点下面的按钮。</p>
+    <a href="index.html?skipIntro=1">返回主页</a>
+  </div>
+</body>
+</html>
