@@ -470,9 +470,9 @@
           <p>大一上绩点 3.53 / 4.00，专业排名 12 / 96。先把基础打稳，是我现在最清楚的一件事。</p>
         </article>
         <article class="summary-card">
-          <div class="num grad">85h</div>
+          <div class="num grad">100h</div>
           <h3>志愿时长</h3>
-          <p>累计志愿时长 85。除了把自己过好，我也希望在集体和别人身上留下点实际价值。</p>
+          <p>累计志愿时长 100。除了把自己过好，我也希望在集体和别人身上留下点实际价值。</p>
         </article>
         <article class="summary-card">
           <div class="num grad">5+</div>
@@ -520,7 +520,7 @@
           <div class="archive-index">03</div>
           <div>
             <h3>学业与志愿同步推进</h3>
-            <p>绩点 3.53、专业 12 名，加上 85 小时志愿时长，对我来说最有价值的不是数字本身，而是说明我没有把“成长”只做成某一个单点。</p>
+            <p>绩点 3.53、专业 12 名，加上 100 小时志愿时长，对我来说最有价值的不是数字本身，而是说明我没有把“成长”只做成某一个单点。</p>
             <div class="archive-meta">
               <span>学习力</span>
               <span>责任感</span>
@@ -549,7 +549,7 @@
       <p class="section-copy">我更想让这些图不只是“证明我做过”，还要顺便说明“我为什么在意”。</p>
       <div class="gallery-grid">
         <article class="feature-card">
-          <img src="img/grades.jpg" alt="成绩截图">
+          <img src="img/grades.jpg" alt="成绩截图" loading="lazy" decoding="async">
           <div class="feature-body">
             <h3>学业表现截图</h3>
             <p>绩点 3.53，专业排名 12 / 96。对现在的我来说，这不是一个值得骄傲到停下来的成绩，但足够说明我有在把主线守住。</p>
@@ -557,14 +557,14 @@
         </article>
         <div class="mini-grid">
           <article class="mini-gallery">
-            <img src="img/volunteer.jpg" alt="志愿服务截图">
+          <img src="img/volunteer.jpg" alt="志愿服务截图" loading="lazy" decoding="async">
             <div class="mini-body">
               <h3>志愿服务记录</h3>
-              <p>85 小时、3 个团体、1 个项目。它意味着我不想把大学只过成自己的单线任务。</p>
+              <p>100 小时、3 个团体、1 个项目。它意味着我不想把大学只过成自己的单线任务。</p>
             </div>
           </article>
           <article class="mini-gallery">
-            <img src="img/cert-military.jpg" alt="军训优秀营员证书">
+              <img src="img/cert-military.jpg" alt="军训优秀营员证书" loading="lazy" decoding="async">
             <div class="mini-body">
               <h3>军训优秀营员</h3>
               <p>对我来说，这张证书更像是大学开局时的一次状态确认：我是愿意认真扛住训练和要求的人。</p>
@@ -574,14 +574,14 @@
       </div>
       <div class="gallery-grid" style="margin-top:18px;">
         <article class="feature-card">
-          <img src="img/cert-track.jpg" alt="运动会证书">
+          <img src="img/cert-track.jpg" alt="运动会证书" loading="lazy" decoding="async">
           <div class="feature-body">
             <h3>4×400 接力第五名</h3>
             <p>我很喜欢这种带着节奏感、需要顶住压力的项目。它没有那么“光鲜”，但很能体现我对团队和过程的看重。</p>
           </div>
         </article>
         <article class="feature-card">
-          <img src="img/party-certificate.jpg" alt="入党积极分子结业证书">
+          <img src="img/party-certificate.jpg" alt="入党积极分子结业证书" loading="lazy" decoding="async">
           <div class="feature-body">
             <h3>入党积极分子结业</h3>
             <p>这张证书在我的档案里是偏“内核型”的存在。它放在这里，不是为了堆标签，而是因为它和我的成长方向确实相关。</p>
@@ -604,6 +604,8 @@
 
   <div class="wrap foot">© 苏航正 · 荣誉档案模块 · Personal Growth Archive</div>
   <button class="jump-top" id="jumpTop" type="button" aria-label="回到顶部">↑</button>
+  <script src="profile-data.js"></script>
+  <script src="profile-render.js"></script>
   <script>
     (function(){
       var bar = document.getElementById("scrollProgress");

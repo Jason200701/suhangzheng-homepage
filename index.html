@@ -1708,7 +1708,7 @@
       </div>
       <div class="portrait-card">
         <div class="portrait-frame">
-          <img src="img/portrait.jpg" alt="苏航正写真">
+          <img src="img/portrait.jpg" alt="苏航正写真" decoding="async" fetchpriority="high">
         </div>
         <div class="portrait-note">
           <div>
@@ -1786,7 +1786,7 @@
                   <p>先把基础打稳，长期竞争力才有底。</p>
                 </div>
                 <div class="signal">
-                  <div class="num grad">85h</div>
+                  <div class="num grad">100h</div>
                   <span>志愿时长</span>
                   <p>不只是顾自己，也愿意在集体里承担。</p>
                 </div>
@@ -1896,9 +1896,9 @@
             <p>大一上绩点 3.53 / 4.00，专业排名 12 / 96。先把基础站稳，再谈更远的目标。</p>
           </article>
           <article class="card reveal">
-            <div class="num grad">85h</div>
+            <div class="num grad">100h</div>
             <h3>志愿时长</h3>
-            <p>大一志愿时长 85，小事也认真做，集体里的责任感对我来说同样重要。</p>
+            <p>大一志愿时长 100，小事也认真做，集体里的责任感对我来说同样重要。</p>
           </article>
           <article class="card reveal">
             <div class="num grad">6000+</div>
@@ -1939,19 +1939,19 @@
         <div class="evidence">
           <article class="panel evidence-main reveal">
             <h3>学业表现截图</h3>
-            <img src="img/grades.jpg" alt="成绩截图">
+              <img src="img/grades.jpg" alt="成绩截图" loading="lazy" decoding="async">
             <p>绩点 3.53，专业排名 12。对现在的我来说，先把基础打稳，比什么都更重要。</p>
             <a class="card-link" href="achievements.html#study">学业详情 →</a>
           </article>
           <div class="evidence-side">
             <article class="panel mini-proof reveal">
               <h3>志愿服务截图</h3>
-              <img src="img/volunteer.jpg" alt="志愿服务截图">
-              <p>85 小时志愿时长。参与集体、服务别人，也是我大学生活里很重要的一部分。</p>
+              <img src="img/volunteer.jpg" alt="志愿服务截图" loading="lazy" decoding="async">
+              <p>100 小时志愿时长。参与集体、服务别人，也是我大学生活里很重要的一部分。</p>
             </article>
             <article class="panel mini-proof reveal">
               <h3>荣誉页入口</h3>
-              <img src="img/cert-military.jpg" alt="优秀营员证书">
+              <img src="img/cert-military.jpg" alt="优秀营员证书" loading="lazy" decoding="async">
               <p>军训、运动会和组织成长，是我在大学阶段一步步积累下来的经历。</p>
               <a class="card-link" href="achievements.html">查看荣誉档案 →</a>
             </article>
@@ -1989,21 +1989,21 @@
         </div>
         <div class="gallery-grid">
           <article class="gallery-card reveal">
-            <img src="img/game-peak.jpg" alt="王者巅峰赛截图">
+            <img src="img/game-peak.jpg" alt="王者巅峰赛截图" loading="lazy" decoding="async">
             <div class="gallery-body">
               <h3>巅峰赛 2107</h3>
               <p>巅峰赛最高 2107。偶尔打游戏，但上分这件事，我也会认真对待。</p>
             </div>
           </article>
           <article class="gallery-card reveal">
-            <img src="img/game-luban.jpg" alt="鲁班战力截图">
+            <img src="img/game-luban.jpg" alt="鲁班战力截图" loading="lazy" decoding="async">
             <div class="gallery-body">
               <h3>鲁班 13000+ 战力</h3>
               <p>主玩发育路，鲁班是我很熟的一张牌。</p>
             </div>
           </article>
           <article class="gallery-card reveal">
-            <img src="img/game-shouyue.jpg" alt="守约战力截图">
+            <img src="img/game-shouyue.jpg" alt="守约战力截图" loading="lazy" decoding="async">
             <div class="gallery-body">
               <h3>守约 13000+ 战力</h3>
               <p>百里守约也上过 13000+ 战力，算是我游戏里的另一张名片。</p>
@@ -2074,7 +2074,7 @@
                   <button class="copy-btn" data-open="wechat">打开二维码</button>
                 </div>
                 <button class="contact-qr-thumb" data-open="wechat" aria-label="查看微信二维码">
-                  <img src="img/wechat-qr.jpg" alt="微信二维码">
+                  <img src="img/wechat-qr.jpg" alt="微信二维码" loading="lazy" decoding="async">
                 </button>
               </div>
             </div>
@@ -2088,7 +2088,7 @@
                   <button class="copy-btn" data-open="qq">打开二维码</button>
                 </div>
                 <button class="contact-qr-thumb" data-open="qq" aria-label="查看QQ二维码">
-                  <img src="img/qq-qr.jpg" alt="QQ二维码">
+                  <img src="img/qq-qr.jpg" alt="QQ二维码" loading="lazy" decoding="async">
                 </button>
               </div>
             </div>
@@ -2117,6 +2117,8 @@
   <button class="jump-top" id="jumpTop" type="button" aria-label="回到顶部">↑</button>
   <div class="copy-toast" id="copyToast">已复制到剪贴板</div>
 
+  <script src="profile-data.js"></script>
+  <script src="profile-render.js"></script>
   <script>
     (function(){
       var pre = document.getElementById("preloader");
@@ -2210,7 +2212,7 @@
         done = true;
         updateProgress(100);
         updateQuote(100);
-        if (quote) quote.textContent = "莫回头，只管向前。";
+        if (quote) quote.textContent = (window.profileData && window.profileData.home && window.profileData.home.preloader.finalQuote) || "莫回头，只管向前。";
         setTimeout(function(){
           if (!blasting) {
             blasting = true;
@@ -2306,7 +2308,8 @@
     })();
 
     (function(){
-      var praises = [
+      var praiseData = window.profileData && window.profileData.home && window.profileData.home.praise;
+      var praises = praiseData ? praiseData.praises : [
         "从温州到重庆，带着一股往前冲的劲，航航这股生命力是真的强。",
         "大一就能把成绩、学生工作、志愿服务和赚钱一起往前推，执行力很能打。",
         "“莫回头”这三个字放在你身上，不是口号，是真的正在活出来的状态。",
@@ -2328,11 +2331,16 @@
         current = next;
         times += 1;
         bubble.textContent = praises[next];
-        count.textContent = "已经被夸了 " + times + " 次。继续往前冲。";
+        if (praiseData && praiseData.countTemplate) {
+          count.textContent = praiseData.countTemplate.replace("{{count}}", String(times));
+        } else {
+          count.textContent = "已经被夸了 " + times + " 次。继续往前冲。";
+        }
       });
     })();
 
     (function(){
+      var contactData = window.profileData && window.profileData.home && window.profileData.home.closing && window.profileData.home.closing.contacts;
       var modal = document.getElementById("qrModal");
       var image = document.getElementById("qrImage");
       var title = document.getElementById("qrTitle");
@@ -2341,7 +2349,18 @@
       var backdrop = document.getElementById("qrBackdrop");
       var toast = document.getElementById("copyToast");
       var toastTimer = null;
-      var map = {
+      var map = contactData ? {
+        wechat: {
+          src: contactData.wechat.image,
+          title: contactData.wechat.modalTitle,
+          desc: contactData.wechat.modalDesc
+        },
+        qq: {
+          src: contactData.qq.image,
+          title: contactData.qq.modalTitle,
+          desc: contactData.qq.modalDesc
+        }
+      } : {
         wechat: {
           src: "img/wechat-qr.jpg",
           title: "微信二维码",
@@ -2382,10 +2401,13 @@
       document.querySelectorAll("[data-copy]").forEach(function(btn){
         btn.addEventListener("click", function(){
           var text = btn.getAttribute("data-copy");
+          var isWechat = contactData && text === contactData.wechat.value;
+          var resetLabel = isWechat && contactData ? contactData.wechat.copyButton : (contactData ? contactData.qq.copyButton : (text === "shz045692" ? "复制微信号" : "复制 QQ 号"));
+          var copiedToast = isWechat && contactData ? contactData.wechat.copiedToast : (contactData ? contactData.qq.copiedToast : (text === "shz045692" ? "微信号已复制" : "QQ 号已复制"));
           var fallback = function(){
             btn.textContent = "已复制";
-            showToast(text === "shz045692" ? "微信号已复制" : "QQ 号已复制");
-            setTimeout(function(){ btn.textContent = text === "shz045692" ? "复制微信号" : "复制 QQ 号"; }, 1600);
+            showToast(copiedToast);
+            setTimeout(function(){ btn.textContent = resetLabel; }, 1600);
           };
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(fallback, fallback);

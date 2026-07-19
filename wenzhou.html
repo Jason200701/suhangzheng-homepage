@@ -892,7 +892,7 @@
     </section>
 
     <section class="city-card">
-      <img src="img/wenzhou-jiangxinyu-1.jpg" alt="温州城市风景">
+      <img src="img/wenzhou-jiangxinyu-1.jpg" alt="温州城市风景" decoding="async" fetchpriority="high">
       <div class="city-overlay">
         <div class="kicker">City Vibe</div>
         <h2>温州，山海和人情味都很浓</h2>
@@ -1117,117 +1117,13 @@
   <div class="wrap foot">© 苏航正 · 温州小页 · 山海和烟火气都是真的</div>
   <button class="jump-top" id="jumpTop" type="button" aria-label="回到顶部">↑</button>
 
+  <script src="profile-data.js"></script>
+  <script src="profile-render.js"></script>
   <script>
-    const sceneryData = [
-      {
-        title: "江心屿",
-        image: "img/wenzhou-jiangxinyu-1.jpg",
-        source: "https://en.wikipedia.org/wiki/Jiangxin_Temple",
-        desc: "它像温州城里一块很有辨识度的水上地标。江心寺、古塔、江风都在这里，属于那种第一次来温州也很值得先去感受的地方。",
-        fallback: "水中小岛、古塔和江风，是很多人对温州的第一印象。",
-        gallery: [
-          { title: "江面主视角", note: "这一张先把江心屿最直观的整体感带出来，适合作为第一眼的开场。", image: "img/wenzhou-jiangxinyu-1.jpg" },
-          { title: "江心寺", note: "江心寺会把这个景点的人文和历史感一下拉起来，是很关键的一张。", image: "img/wenzhou-jiangxinyu-jiangxinsi.jpg" },
-          { title: "革命历史纪念馆", note: "这张更偏内容补充，让江心屿不只是风景，也有更完整的文化层次。", image: "img/wenzhou-jiangxinyu-history-museum.jpg" },
-          { title: "英国领事馆旧址", note: "旧址会让整个景点更有年代感，也更适合做网页里的“细节页”一张。", image: "img/wenzhou-jiangxinyu-consulate.jpg" },
-          { title: "西塔", note: "最后用塔来收尾很合适，能把江心屿那种古意和辨识度稳稳落住。", image: "img/wenzhou-jiangxinyu-west-tower.jpg" }
-        ]
-      },
-      {
-        title: "楠溪江",
-        image: "img/wenzhou-nanxijiang-main.jpg",
-        source: "https://wzr-share.wzqmt.com/top/folder22/2023-08-23/59IASJTEr5YIcnwV.html",
-        desc: "楠溪江给人的感觉很干净、很松弛。水、桥、滩林和村落连在一起，不是轰炸式震撼，而是越看越舒服。",
-        fallback: "清水、滩林和古村慢慢铺开，是很适合发呆的一条江。",
-        gallery: [
-          { title: "江面全景", note: "先放一张很开阔的江景，最好有水面和岸边植被。", image: "img/wenzhou-nanxijiang-main.jpg" },
-          { title: "古桥村落", note: "这一张更偏桥和沿岸村落，把楠溪江的人文感拉出来。", image: "img/wenzhou-nanxijiang-2.jpg" },
-          { title: "滩林层次", note: "第三张更像河滩、岸树和水线的组合，节奏会柔一些。", image: "img/wenzhou-nanxijiang-3.jpg" },
-          { title: "夏日氛围", note: "最后一张放更亮一点的夏日感，会更像能走进去的楠溪江。", image: "img/wenzhou-nanxijiang-4.jpg" }
-        ]
-      },
-      {
-        title: "雁荡山",
-        image: "img/wenzhou-yandangshan-main.jpg",
-        source: "https://wzr-share.wzqmt.com/top/folder22/2023-08-23/59IASJTEr5YIcnwV.html",
-        desc: "雁荡山是温州很经典的一张名片。峰、石、云、瀑叠在一起，很适合做那种“来一趟就能留下强烈印象”的景点。",
-        fallback: "山体很有辨识度，风景是那种一眼就能记住的硬朗感。",
-        gallery: [
-          { title: "山体全貌", note: "第一张先把雁荡山最有识别度的峰体放出来，气势最重要。", image: "img/wenzhou-yandangshan-main.jpg" },
-          { title: "云雾层次", note: "第二张补一张不同构图的山体图，整体会更立体。", image: "img/wenzhou-yandangshan-2.jpg" },
-          { title: "局部层次", note: "第三张我做成了局部近景版，让山体纹理更明显。", image: "img/wenzhou-yandangshan-3.jpg" },
-          { title: "构图细节", note: "第四张再用一个不同取景收尾，把雁荡山的硬朗感锁住。", image: "img/wenzhou-yandangshan-4.jpg" }
-        ]
-      },
-      {
-        title: "南麂列岛",
-        image: "img/wenzhou-nanji-main.jpg",
-        source: "https://wzr-share.wzqmt.com/top/folder22/2023-08-23/59IASJTEr5YIcnwV.html",
-        desc: "如果说温州的海应该长什么样，我脑子里会先跳出南麂列岛。蓝、开阔、带一点离城市远一点的自由感。",
-        fallback: "海风、岛礁和大片蓝色，会把温州的另一面完全打开。",
-        gallery: [
-          { title: "海岛全景", note: "第一张最好是大片蓝海和岛礁，先把‘南麂’的开阔感打出来。", image: "img/wenzhou-nanji-main.jpg" },
-          { title: "海天分层", note: "第二张更偏海天层次和远景，整体会更开阔。", image: "img/wenzhou-nanji-2.jpg" },
-          { title: "海岸细节", note: "第三张加入更靠近海面的视角，让页面节奏更丰富。", image: "img/wenzhou-nanji-3.jpg" },
-          { title: "色调变化", note: "第四张把颜色和构图再拉开一点，让南麂列岛看起来不单调。", image: "img/wenzhou-nanji-4.jpg" }
-        ]
-      }
-    ];
-
-    const foodData = [
-      {
-        title: "温州糯米饭",
-        image: "img/food-nuomifan-1.jpg",
-        source: "https://www.woshiji.cn/show-20-3010-1.html",
-        desc: "这是很有代表性的温州早餐之一。糯、香、顶饱，而且很有本地早晨的烟火气。",
-        fallback: "温州早餐里很有代表性的一种，一看就很有本地生活感。",
-        gallery: [
-          { title: "早餐主视角", note: "第一张先把糯米饭最经典的早餐感摆出来。", image: "img/food-nuomifan-1.jpg" },
-          { title: "配料细节", note: "第二张更适合看配料和颗粒感，会更有食欲。", image: "img/food-nuomifan-2.jpg" },
-          { title: "近景口感", note: "第三张让人更容易想象这道东西吃起来的感觉。", image: "img/food-nuomifan-3.jpg" },
-          { title: "早餐氛围", note: "最后一张用更生活流一点的画面收尾。", image: "img/food-nuomifan-4.jpg" }
-        ]
-      },
-      {
-        title: "温州馄饨",
-        image: "img/food-huntun-1.jpg",
-        source: "https://travel.qunar.com/p-pl5242589",
-        desc: "汤头清爽，入口顺，属于那种看着朴素但很容易吃出熟悉感的味道。",
-        fallback: "看着朴素，但很容易让人记住那种清爽的热乎劲。",
-        gallery: [
-          { title: "汤碗主图", note: "第一张先把最直观的温州馄饨状态放出来。", image: "img/food-huntun-1.jpg" },
-          { title: "馅与汤感", note: "第二张更能体现这道东西的热汤和饱满感。", image: "img/food-huntun-2.jpg" },
-          { title: "近景细节", note: "第三张适合看皮和馅，画面会更具体。", image: "img/food-huntun-3.jpg" },
-          { title: "生活化一碗", note: "最后一张更像日常真正会端上桌的样子。", image: "img/food-huntun-4.jpg" }
-        ]
-      },
-      {
-        title: "灯盏糕",
-        image: "img/food-dengzhangao-1.jpg",
-        source: "https://www.douguo.com/cookbook/3163579.html",
-        desc: "外壳炸得酥，里面是萝卜丝一类的馅，街边感很强，拿在手里就很像温州小吃的节奏。",
-        fallback: "很有街边感的一种小吃，炸物的香气和手拿感都很强。",
-        gallery: [
-          { title: "整只主图", note: "先放完整形态，第一眼就知道这是小吃摊上的角色。", image: "img/food-dengzhangao-1.jpg" },
-          { title: "外壳酥感", note: "第二张更适合看外壳质感和炸物状态。", image: "img/food-dengzhangao-2.jpg" },
-          { title: "内馅感觉", note: "第三张把内里的馅和层次感补出来。", image: "img/food-dengzhangao-3.jpg" },
-          { title: "街头氛围", note: "第四张用更接近街边小吃的画面收尾。", image: "img/food-dengzhangao-4.jpg" }
-        ]
-      },
-      {
-        title: "平阳炒粉干",
-        image: "img/food-chaofengan-1.jpg",
-        source: "https://www.xiachufang.com/search/?keyword=%E5%B9%B3%E9%98%B3%E7%82%92%E7%B2%89%E5%B9%B2",
-        desc: "这道很有温州辨识度，锅气和细粉本身就很有家乡感。我先补了一组炒粉干图，让这一栏也完整落地。",
-        fallback: "细粉、锅气和热乎的配料感，很容易让人想到街边现炒的状态。",
-        gallery: [
-          { title: "起筷主图", note: "第一张有动作感，很适合做这道菜的开场。", image: "img/food-chaofengan-1.jpg" },
-          { title: "整盘状态", note: "第二张把整盘炒粉干的丰富配料带出来。", image: "img/food-chaofengan-2.jpg" },
-          { title: "锅气细节", note: "第三张更适合看细粉本身的线条和锅气。", image: "img/food-chaofengan-3.jpg" },
-          { title: "家常版本", note: "第四张用更日常的一种做法收尾，也很有生活感。", image: "img/food-chaofengan-4.jpg" }
-        ]
-      }
-    ];
+    const wenzhouPage = window.profileData && window.profileData.wenzhou;
+    const machineCopy = wenzhouPage && wenzhouPage.machine;
+    const sceneryData = wenzhouPage ? wenzhouPage.sceneryData : [];
+    const foodData = wenzhouPage ? wenzhouPage.foodData : [];
 
     function renderCard(item, isFood) {
       const dataAttr = isFood ? `data-food-index="${foodData.indexOf(item)}"` : `data-scenery-index="${sceneryData.indexOf(item)}"`;
@@ -1235,7 +1131,7 @@
         <article class="list-card">
           <button class="scenery-entry" type="button" ${dataAttr}>
             <div class="card-visual">
-              <img src="${item.image}" alt="${item.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <img src="${item.image}" alt="${item.title}" loading="lazy" decoding="async" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
               <div class="image-fallback"><div><strong>${item.title}</strong><span>${item.fallback || item.desc}</span></div></div>
             </div>
             <div class="list-copy">
@@ -1283,7 +1179,7 @@
       let count = 0;
       let lastItem = data[0];
       button.disabled = true;
-      button.textContent = "抽取中...";
+      button.textContent = machineCopy ? machineCopy.drawingText : "抽取中...";
       const timer = setInterval(() => {
         const item = data[Math.floor(Math.random() * data.length)];
         lastItem = item;
@@ -1292,7 +1188,9 @@
         if (count >= 12) {
           clearInterval(timer);
           button.disabled = false;
-          button.textContent = prefix === "scenery" ? "再抽一次景点" : "再抽一道美食";
+          button.textContent = prefix === "scenery"
+            ? (machineCopy ? machineCopy.sceneryRetryButton : "再抽一次景点")
+            : (machineCopy ? machineCopy.foodRetryButton : "再抽一道美食");
           if (prefix === "scenery") {
             openScenerySpotlight(data.indexOf(lastItem));
           } else {
